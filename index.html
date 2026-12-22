@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waddyy-Halftime — Choose your booth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8E5DF;--ink:#172D3B;--card:#F6F4F0;--line:rgba(23,45,59,.16);--coral:#F6533A;--green:#7CC49A;--steel:#707876;--map:#F4F2EC;--logo:none;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+::selection{background:var(--coral);color:#fff}
+body{margin:0;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 520px at 96% -6%,rgba(246,83,58,.11),transparent 62%),radial-gradient(760px 520px at -12% 34%,rgba(124,196,154,.14),transparent 62%),var(--bg)}
+.wrap{max-width:1220px;margin:0 auto;padding:26px 24px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .hlogo{height:42px;width:auto;fill:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.lab{font-family:'Space Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:500;margin:0;line-height:1;text-wrap:balance}
+.hero{position:relative;padding:54px 0 8px}
+.bgpause{position:absolute;right:-18px;top:6px;width:min(300px,40vw);fill:var(--ink);opacity:.045;pointer-events:none}
+.eyebrow{margin:0 0 18px;color:var(--coral)}
+h1{font-size:clamp(46px,9.4vw,108px);letter-spacing:-.055em;white-space:nowrap;display:flex;align-items:center;gap:.16em}
+.pause{display:inline-flex;gap:.085em;height:.74em;margin-top:.04em}
+.pause i{display:block;width:.2em;height:100%;background:var(--coral);border-radius:.1em}
+.lead{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(24px,3.8vw,42px);letter-spacing:-.03em;margin:14px 0 0;opacity:.5}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em}
+.sub{margin:18px 0 0;max-width:620px;opacity:.8;font-size:17.5px}
+.rule{display:flex;align-items:center;gap:18px;margin:44px 0 0;color:var(--line)}
+.rule span{flex:1;height:1.5px;background:var(--line)}
+.rule .pause{font-size:22px;height:.9em;opacity:.9}.rule .pause i{background:var(--ink);opacity:.35}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-areas:"a m" "b m" "p m";column-gap:56px;align-items:start;margin-top:8px}
+.a{grid-area:a}.b{grid-area:b}.m{grid-area:m;position:sticky;top:20px;align-self:start;margin-top:36px}.pn{grid-area:p}
+.step{margin-top:36px}
+.step>.lab{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step>.lab:before{content:"";width:3px;height:13px;border-radius:2px;background:var(--coral);box-shadow:6px 0 0 var(--coral);margin-right:6px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.type{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:7px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 34px -26px rgba(23,45,59,.55);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.type:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 40px -24px rgba(23,45,59,.6)}
+.type:focus-visible,.bt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.type[aria-pressed="true"]{border-color:var(--coral);background:#FFFDFB;box-shadow:0 0 0 1.5px var(--coral),0 24px 40px -24px rgba(246,83,58,.55)}
+.type[aria-pressed="true"]:after{content:"✓";position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.type b{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:27px;letter-spacing:-.03em}
+.type .p{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;color:var(--coral)}
+.type span:last-child{opacity:.75;font-size:15px}
+.counts{margin-top:14px;font-size:15px;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
+.sw{width:16px;height:16px;border:2px solid #172D3B;border-radius:5px;display:inline-block}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--coral);color:#172D3B;font-weight:700;font-size:19px;padding:16px 30px;text-align:center;border-radius:16px;box-shadow:0 14px 28px -16px rgba(246,83,58,.9);transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.btn:active{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:15.5px;padding:11px 18px;font-weight:600;box-shadow:none;border-radius:14px}
+.btn.ghost:hover{background:rgba(255,255,255,.6);filter:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn.sm{font-size:17px;padding:8px 14px;min-width:44px}
+#hint{min-height:26px;font-weight:600;margin:0 0 6px}
+#hint.warn{color:var(--coral)}
+.mapwrap{background:var(--map);overflow:auto;border:1.5px solid var(--line);border-radius:24px;box-shadow:0 40px 70px -44px rgba(23,45,59,.6);max-height:calc(100vh - 40px);-webkit-overflow-scrolling:touch}
+.mapwrap svg{display:block;height:auto}
+.bt{cursor:pointer}
+.bt.off{cursor:not-allowed}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:28px;margin-top:30px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 50px -36px rgba(23,45,59,.55)}
+.panel h2{margin-bottom:8px}
+.sum{font-family:'Space Mono',monospace;font-weight:700;font-size:13.5px;letter-spacing:.04em;margin:0 0 20px;color:var(--coral)}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.fields label:last-child{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:14.5px}
+input{font:inherit;color:var(--ink);background:#FBFAF8;border:1.5px solid var(--line);padding:13px 15px;border-radius:14px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:hover{border-color:rgba(23,45,59,.35)}
+.hintl{display:block;font-size:12.5px;opacity:.65;font-weight:400}
+input[type=file]{padding:11px 13px;background:#fff}
+input:focus-visible{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(246,83,58,.18)}
+.err{color:var(--coral);font-weight:600;margin:0 0 12px;min-height:22px}
+pre{white-space:pre-wrap;background:#FBFAF8;border:1.5px dashed var(--line);border-radius:14px;padding:16px;font-family:'Space Mono',monospace;font-size:13.5px;margin:14px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+a.btn{text-decoration:none;display:inline-block}
+.foot{margin-top:52px;padding-top:22px;border-top:1.5px solid var(--line);font-size:14px;opacity:.85;max-width:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.foot .pause{font-size:15px;height:.9em}
+@media (max-width:1200px) and (min-width:981px){.types{grid-template-columns:1fr}}
+@media (max-width:980px){.g{grid-template-columns:1fr;grid-template-areas:"a" "b" "m" "p"}.m{position:static;margin-top:8px}.mapwrap{max-height:none}.hero{padding-top:38px}}
+@media (max-width:720px){.types,.fields{grid-template-columns:1fr}.wrap{padding:18px 16px 48px}.chip{font-size:10.5px;padding:8px 12px;letter-spacing:.08em}.panel{padding:22px 18px}.legend{gap:6px}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:up .45s ease both}@keyframes up{from{opacity:0;transform:translateY(12px)}}.hero .pause i{animation:br 2.6s ease-in-out infinite}.hero .pause i:nth-child(2){animation-delay:.35s}@keyframes br{50%{opacity:.55}}}
+
+/* ---- How it works (animated mini walkthrough) ---- */
+.hw{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.hw-btn{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:700 14px/1 "Segoe UI",Tahoma,sans-serif;padding:12px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(23,45,59,.28)}
+.hw-btn:focus-visible,.hw button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hw-panel{display:none;width:min(92vw,340px);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:0 12px 36px rgba(23,45,59,.35);overflow:hidden}
+.hw.open .hw-panel{display:block}.hw.open .hw-btn{display:none}
+.hw-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--ink);color:var(--bg)}
+.hw-head b{font-size:14px}
+.hw-x{border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.hw-stage{position:relative;height:190px;background:var(--bg);border-bottom:2px solid var(--line);overflow:hidden}
+.hw-sc{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}.hw-sc.on{opacity:1}
+.hw-sc>*{position:absolute}
+.hw .mc{top:22%;height:56%;width:40%;background:var(--card);border:2px solid var(--line);border-radius:8px;transition:border-color .25s,transform .25s}
+.hw .mc.sel{border-color:var(--coral);transform:scale(1.04)}
+.hw .mc i{position:absolute;left:10%;height:7px;border-radius:4px;background:var(--ink);opacity:.8}
+.hw .mc i:nth-child(1){top:20%;width:55%;height:9px}.hw .mc i:nth-child(2){top:46%;width:70%;opacity:.45}.hw .mc i:nth-child(3){top:66%;width:40%;opacity:.45}
+.hw .grid{left:8%;top:22%;width:84%;height:56%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:6px}
+.hw .grid b{background:var(--green);border:2px solid var(--ink);border-radius:5px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.hw .grid b.g{background:#9aa09f;opacity:.55;border-color:var(--steel)}
+.hw .grid b.sel{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral);transform:scale(1.12)}
+.hw .bar{left:8%;width:84%;height:13%;background:var(--card);border:2px solid var(--line);border-radius:5px;overflow:hidden}
+.hw .bar:before{content:"";display:block;height:100%;width:0;background:var(--ink);opacity:.8;transition:width .9s ease}
+.hw .bar.fill:before{width:var(--w,60%)}
+.hw .upl{left:8%;top:66%;width:28%;height:26%;border:2px dashed var(--steel);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--steel);font-size:18px;transition:border-color .25s}
+.hw .upl.done{border:2px solid var(--green)}
+.hw .upl em{display:none;height:70%;aspect-ratio:1;border-radius:50%;background:var(--coral)}
+.hw .upl.done em{display:block}.hw .upl.done span{display:none}
+.hw .sbtn{left:8%;top:38%;width:36%;height:22%;background:var(--coral);color:#fff;border-radius:6px;font:700 13px/1 "Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.hw .sbtn.press{transform:scale(.92)}
+.hw .arrow{left:48%;top:42%;font-size:20px;color:var(--steel)}
+.hw .bth{left:62%;top:26%;width:28%;height:46%;background:var(--green);border:2px solid var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;font:700 16px/1 "Segoe UI",sans-serif;transition:background .3s}
+.hw .bth.taken{background:#FBFAF7}.hw .bth em{display:none;height:52%;aspect-ratio:1;border-radius:50%;background:var(--coral)}
+.hw .bth.taken em{display:block}.hw .bth.taken span{display:none}
+.hw .bub{left:12%;top:24%;width:76%;height:44%;background:#DCF3E4;border:2px solid var(--green);border-radius:12px;padding:12px;opacity:0;transform:translateY(8px);transition:all .35s}
+.hw .bub.show{opacity:1;transform:none}
+.hw .bub i{display:block;height:7px;border-radius:4px;background:var(--ink);opacity:.55;margin-bottom:8px}.hw .bub i:nth-child(2){width:70%}
+.hw .tick{left:42%;top:66%;width:16%;aspect-ratio:1;border-radius:50%;background:var(--green);color:#fff;font:700 22px/1 sans-serif;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .3s}
+.hw .tick.show{transform:scale(1)}
+.hw .cur{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);transition:left .8s ease,top .8s ease,opacity .3s;z-index:3}
+.hw-cap{padding:10px 14px 4px;min-height:62px}
+.hw-cap b{display:block;font-size:15px;direction:rtl;text-align:right;line-height:1.5}
+.hw-cap span{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.hw-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 12px}
+.hw-dots{display:flex;gap:6px}
+.hw-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.hw-dots button.on{background:var(--coral)}
+.hw-pp{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.hw *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><svg class="hlogo" viewBox="0 0 476 322" role="img" aria-label="Waddyy logo"><path d="M339.0 265.0 337.0 269.0 336.5 279.0 338.5 282.0 340.0 282.0 342.5 276.0 342.5 269.5 341.0 266.5ZM360.0 260.0 352.5 261.0 342.0 264.0 342.0 265.0 344.0 267.5 345.0 271.0 345.0 276.0 342.5 282.0 343.0 283.0 354.5 285.5 359.0 287.0 359.5 286.5 361.0 271.5 361.0 265.5ZM225.5 179.0 225.5 223.0 226.0 226.0 229.5 233.0 234.0 238.0 238.0 240.5 239.0 240.5 241.5 242.5 289.0 270.0 288.0 271.0 283.0 268.0 261.0 259.0 260.0 258.0 258.5 258.0 255.0 256.0 253.5 256.0 252.5 255.0 244.0 252.0 232.0 246.0 228.5 246.0 226.0 248.5 225.5 250.0 225.5 296.0 226.0 296.5 286.0 296.5 292.0 294.5 297.5 290.5 303.5 283.5 308.5 274.5 310.5 269.0 311.0 265.5 311.0 179.0 272.0 179.0 270.0 182.0 270.0 188.0 278.0 220.5 277.5 224.5 276.5 223.5 274.5 216.0 273.5 215.0 273.5 213.5 269.5 203.5 268.5 199.0 266.5 195.0 264.5 187.5 263.5 186.5 263.5 185.0 261.5 180.5 260.0 179.0ZM159.0 179.0 159.0 209.0 161.0 214.0 165.0 218.5 195.5 237.0 195.0 238.0 194.0 238.0 187.0 234.0 172.0 228.0 162.5 223.0 160.5 223.5 159.0 225.5 159.0 256.0 159.5 256.5 197.5 256.5 200.0 255.5 206.5 249.5 208.5 246.5 211.5 240.0 212.5 234.5 212.5 179.5 212.0 179.0 188.0 179.0 187.0 180.0 186.5 184.0 191.0 202.5 190.5 206.0 189.5 205.0 182.5 182.5 180.5 179.0ZM0.0 156.0 0.0 297.0 77.5 297.0 78.0 296.5 83.5 296.5 91.5 294.5 102.5 289.5 115.5 280.0 123.5 271.5 131.5 260.0 137.5 246.5 140.5 233.0 140.5 219.5 138.5 208.5 137.5 207.0 135.5 199.5 130.5 189.5 125.5 182.0 119.5 175.0 111.5 168.0 100.0 161.0 98.5 161.0 95.0 159.0 89.5 158.0 88.0 157.0 84.5 157.0 81.5 156.0ZM106.0 181.5 108.0 183.5 108.5 187.0 107.0 190.5 45.5 250.0 38.0 256.0 18.5 276.0 16.5 277.0 16.0 276.5 94.5 185.5 97.5 182.5 101.5 180.5 104.0 180.5ZM334.5 153.0 334.5 204.5 336.0 210.0 339.5 215.5 348.0 223.5 354.0 225.5 362.0 229.5 370.5 232.5 378.5 236.5 380.0 236.5 385.5 239.5 387.0 239.5 392.5 242.5 394.0 242.5 399.5 245.5 401.0 245.5 406.5 248.5 408.0 248.5 409.0 249.5 415.0 251.5 416.0 252.5 424.5 255.5 425.5 256.5 439.0 262.0 439.0 263.0 438.0 263.5 435.5 262.0 434.0 262.0 430.0 260.0 428.5 260.0 418.0 256.0 413.0 255.0 402.0 251.0 400.0 251.0 392.0 248.0 364.0 240.0 362.5 238.5 360.5 234.0 354.0 227.5 351.0 226.0 344.0 226.0 342.0 227.0 337.0 231.5 332.0 239.5 330.0 245.0 330.0 247.0 329.0 248.5 329.0 251.0 328.0 253.0 328.0 256.0 327.0 259.0 327.0 263.5 326.0 266.5 326.0 285.5 329.0 299.0 334.0 311.0 337.0 315.5 340.5 319.0 345.0 321.5 347.5 321.5 353.0 318.5 360.0 310.5 362.5 309.5 365.0 309.5 375.5 306.5 378.0 306.5 379.5 305.5 382.0 305.5 392.5 302.5 395.0 302.5 397.0 301.5 437.5 292.5 446.5 288.5 458.0 280.5 466.5 272.0 470.5 266.5 474.5 257.0 474.5 153.0 410.5 153.0 408.0 155.5 407.0 157.5 407.0 162.0 410.0 172.5 418.0 195.0 418.0 197.0 421.0 205.5 420.5 209.0 419.5 208.5 414.5 197.0 411.5 192.0 395.5 157.5 391.5 153.0ZM372.5 248.0 374.0 247.0 377.5 248.5 379.5 248.5 393.5 254.5 397.0 257.5 395.0 258.0 391.5 257.0 386.0 254.0 384.5 254.0 379.0 251.0 377.5 251.0 376.5 250.0 373.0 249.0ZM344.5 232.5 345.0 233.5 342.0 237.0 338.0 247.5 336.5 248.0 335.5 247.0 339.5 237.5 341.0 235.0 343.5 232.5ZM350.5 229.5 355.0 233.5 357.0 236.5 361.0 247.5 362.0 256.0 363.0 259.0 363.0 278.5 361.0 291.0 356.0 308.0 353.0 313.0 349.0 317.0 344.0 318.5 343.0 317.5 349.0 314.5 353.5 308.5 356.5 300.0 356.5 298.0 358.5 292.0 358.5 289.0 349.5 287.0 344.0 285.0 340.0 285.0 337.0 283.5 334.5 280.5 334.5 269.5 336.0 265.0 339.0 262.5 345.0 260.5 360.0 257.5 358.5 247.0 356.5 240.5 353.5 235.0 348.5 230.5 349.0 229.5ZM334.5 1.0 334.0 1.5 334.0 140.0 335.0 141.5 416.0 141.5 423.5 139.5 433.0 135.5 442.0 130.5 450.5 124.5 460.0 114.5 466.5 104.5 469.5 98.5 469.5 97.0 470.5 96.0 470.5 94.5 472.5 90.0 472.5 87.5 473.5 85.5 473.5 82.5 474.5 79.5 474.5 62.5 471.5 49.0 465.5 35.5 455.5 22.0 446.5 14.0 438.5 9.0 432.5 6.0 431.0 6.0 430.0 5.0 419.5 2.0 416.5 2.0 413.5 1.0ZM440.5 27.0 443.0 30.0 443.0 32.0 441.0 35.5 384.0 91.0 358.0 115.0 355.0 117.0 354.5 116.0 431.5 28.0 435.5 26.0 438.0 26.0ZM159.5 1.0 159.5 54.0 162.5 57.5 164.5 58.5 170.0 58.5 173.5 56.5 175.0 56.5 184.0 52.5 185.5 52.5 186.5 51.5 188.0 51.5 197.0 47.5 198.5 47.5 199.5 46.5 201.0 46.5 210.0 42.5 211.5 42.5 212.5 41.5 214.0 41.5 223.0 37.5 224.5 37.5 225.5 36.5 227.0 36.5 236.0 32.5 237.5 32.5 246.5 28.5 248.0 28.5 249.0 27.5 250.5 27.5 259.5 23.5 261.0 23.5 262.0 22.5 263.5 22.5 272.5 18.5 274.0 18.5 275.0 17.5 277.0 18.0 272.0 21.0 254.5 29.0 237.5 38.0 169.5 71.0 164.5 76.0 161.0 81.5 159.0 89.0 158.5 114.5 159.0 115.0 159.0 129.5 161.5 135.5 165.5 140.0 168.0 141.5 311.0 141.5 311.0 1.0ZM277.0 17.0 278.0 16.5 278.5 17.5 277.5 18.0ZM299.5 15.5 300.0 16.5 297.0 19.5 275.5 47.5 216.0 120.5 211.5 125.0 208.0 126.0 204.5 125.0 202.5 122.5 202.5 117.0 204.5 113.5 294.5 20.0ZM0.0 1.0 0.0 127.0 3.0 132.5 7.5 137.0 15.0 141.5 22.0 142.5 32.0 142.5 42.0 140.5 48.5 137.5 52.0 135.0 56.5 130.0 59.5 125.0 59.5 123.5 60.5 122.5 62.5 116.0 64.5 103.0 65.5 100.5 65.5 97.5 67.5 90.0 67.5 87.0 68.5 84.5 69.0 79.5 70.5 74.5 70.5 71.5 74.5 53.5 75.5 45.5 76.5 43.5 78.5 29.5 79.5 28.5 80.0 29.0 80.0 37.5 79.0 41.0 79.0 46.5 78.0 49.0 78.0 53.5 77.0 56.0 77.0 60.0 74.0 76.0 74.0 80.0 72.0 90.0 72.0 94.5 71.0 97.0 71.0 103.0 70.0 106.5 69.5 121.0 70.0 125.0 72.0 130.5 74.0 134.0 78.0 138.5 83.5 141.5 87.0 142.0 116.5 142.5 124.5 141.5 131.0 138.0 137.0 132.0 139.5 128.0 140.5 124.5 140.5 1.5 140.0 1.0 105.0 1.0 105.0 7.0 106.0 13.0 106.0 27.0 107.0 33.0 107.0 47.0 108.0 53.0 108.0 67.0 109.0 73.0 109.0 87.0 110.0 93.0 110.0 106.0 109.5 106.5 108.5 105.5 107.5 93.5 106.5 90.5 106.5 86.0 105.5 83.0 104.5 71.5 103.5 68.5 103.5 64.0 102.5 61.5 102.5 57.0 100.5 47.0 99.5 35.0 98.5 32.5 98.5 28.0 97.5 25.5 97.5 21.0 95.5 11.0 94.0 8.0 90.5 4.0 87.0 2.0 83.5 1.0 77.5 1.0 74.0 2.0 67.5 6.5 65.0 10.0 63.0 14.5 62.0 20.0 61.0 21.5 61.0 23.5 54.0 48.0 53.0 54.0 52.0 55.5 52.0 58.0 51.0 59.5 51.0 62.0 50.0 63.5 50.0 65.5 46.0 79.0 45.0 85.0 44.0 86.5 42.0 96.0 41.0 97.5 41.0 99.5 38.0 108.5 38.0 111.0 37.0 113.0 36.0 113.5 35.5 112.0 37.5 104.0 37.5 101.0 39.5 92.5 40.5 83.5 41.5 81.0 41.5 77.5 42.5 75.5 43.5 66.0 45.5 58.0 45.5 54.5 46.5 52.0 46.5 49.0 47.5 46.0 47.5 43.0 49.5 34.5 49.5 31.5 50.5 29.0 50.5 26.0 52.5 17.5 55.0 1.0Z" fill-rule="evenodd"/></svg><span class="chip"><i></i>Dec 6–7 · Menoufia University</span></header>
+  <section class="hero">
+    <svg class="bgpause" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="13" height="38" rx="6.5"/><rect x="27" y="5" width="13" height="38" rx="6.5"/></svg>
+    <p class="lab eyebrow">Booth registration</p>
+    <h1>Waddyy-Halftime<span class="pause" aria-hidden="true"><i></i><i></i></span></h1>
+    <p class="lead">Choose your booth.</p>
+    <p class="sub">Pick a booth type, tap a green booth on the map, and leave your details. Our team confirms with you on WhatsApp.</p>
+    <p class="err" id="demo" style="display:none;margin-top:12px">Demo mode: bookings are not saved until this page is connected to the Google Sheet.</p>
+  </section>
+  <div class="rule" aria-hidden="true"><span></span><i class="pause"><i></i><i></i></i><span></span></div>
+
+  <div class="g">
+    <section class="a step"><div class="lab">Step 1 · Booth type</div>
+      <div class="types">
+        <button class="type" id="t-solo" aria-pressed="false"><b>Solo Booth</b><span class="p">3,000 EGP · both days</span><span>A 2 × 2 m booth that is entirely yours.</span></button>
+        <button class="type" id="t-shared" aria-pressed="false"><b>Shared Booth</b><span class="p">2,000 EGP · both days</span><span>A 2 × 2 m booth shared with one other brand.</span></button>
+      </div>
+      <p class="counts" id="counts"></p>
+    </section>
+
+    <section class="b step"><div class="lab">Step 2 · Pick a booth</div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--green)"></i>Available</span>
+        <span><i class="sw" style="background:linear-gradient(90deg,var(--steel) 50%,var(--green) 50%)"></i>Half taken</span>
+        <span><i class="sw" style="background:var(--steel)"></i>Taken</span>
+        <span><i class="sw" style="background:var(--green);border-color:var(--coral)"></i>Your pick</span>
+      </div>
+      <div class="tools"><button class="btn ghost sm" id="zout" aria-label="Zoom out">−</button><button class="btn ghost sm" id="zin" aria-label="Zoom in">+</button><button class="btn ghost sm" id="zfit">Fit</button><button class="btn ghost sm" id="rf">Refresh</button></div>
+      <p id="hint" role="status" aria-live="polite">Choose a booth type first.</p>
+    </section>
+
+    <section class="m"><div class="mapwrap" id="mapwrap"></div></section>
+
+    <div class="pn" id="panel"></div>
+  </div>
+
+  <footer class="foot"><span class="pause" aria-hidden="true"><i></i><i></i></span><span>Waddyy-Halftime · Availability updates live. Your request is confirmed once our team replies to you on WhatsApp.</span><span style="opacity:.5">· v12</span></footer>
+</div>
+
+<div class="hw" id="hw">
+ <button class="hw-btn" id="hw-open" type="button" aria-expanded="false" aria-controls="hw-panel"><span aria-hidden="true">▶</span> How it works · شرح الاستخدام</button>
+ <div class="hw-panel" id="hw-panel" role="dialog" aria-label="How to book a booth">
+  <div class="hw-head"><b>How it works · إزاي تحجز؟</b><button class="hw-x" id="hw-close" type="button" aria-label="Close">×</button></div>
+  <div class="hw-stage" aria-hidden="true">
+   <div class="hw-sc" data-s="0"><div class="mc c1" style="left:8%"><i></i><i></i><i></i></div><div class="mc c2" style="left:52%"><i></i><i></i><i></i></div></div>
+   <div class="hw-sc" data-s="1"><div class="grid"><b></b><b class="g"></b><b></b><b></b><b class="g"></b><b></b><b></b><b></b><b class="g"></b><b class="tgt"></b><b></b><b class="g"></b></div></div>
+   <div class="hw-sc" data-s="2"><div class="bar b1" style="top:14%;--w:55%"></div><div class="bar b2" style="top:31%;--w:70%"></div><div class="bar b3" style="top:48%;--w:45%"></div><div class="upl"><span>＋</span><em></em></div></div>
+   <div class="hw-sc" data-s="3"><div class="sbtn">Submit</div><div class="arrow">→</div><div class="bth"><span>20</span><em></em></div></div>
+   <div class="hw-sc" data-s="4"><div class="bub"><i></i><i></i><i></i></div><div class="tick">✓</div></div>
+   <div class="cur" id="hw-cur" style="left:75%;top:85%"></div>
+  </div>
+  <div class="hw-cap" aria-live="polite"><b id="hw-ar"></b><span id="hw-en"></span></div>
+  <div class="hw-bar"><div class="hw-dots" id="hw-dots"></div><button class="hw-pp" id="hw-pp" type="button">Pause</button></div>
+ </div>
+</div>
+<script>(function(){
+var API="https://script.google.com/macros/s/AKfycbzY9fSpjnwwqKD12HIkq_8CpjmG7OOf-4t7AgrmqkGGo39Jp0DF9IbTKGmJki53BKHI/exec"; // paste the Google Apps Script Web app URL here (it ends with /exec)
+var WA="https://wa.link/fjg0pe";
+var PRICE={solo:3000,shared:2000};
+var LIVE=/^https:\/\/script\.google\.com\//.test(API);
+var B=[],i;
+[
+[1, 574.7, 2084.6, -20.6],
+[2, 536.2, 1993.6, -20.6],
+[3, 497.3, 1899.1, -20.6],
+[4, 457.7, 1798.5, -20.6],
+[5, 419.8, 1704.2, -20.6],
+[6, 386.2, 1612.8, -20.6],
+[7, 348.4, 1517.1, -20.6],
+[8, 309.2, 1418.5, -20.6],
+[9, 277.0, 1324.0, -20.6],
+[10, 237.4, 1229.3, -20.6],
+[11, 197.7, 1134.3, -20.6],
+[12, 278.8, 986.7, 0.0],
+[13, 377.8, 986.7, 0.0],
+[14, 478.5, 986.7, 0.0],
+[15, 574.2, 986.7, 0.0],
+[16, 673.2, 986.7, 0.0],
+[17, 673.2, 889.3, 0.0],
+[18, 673.2, 792.0, 0.0],
+[19, 673.2, 686.4, 0.0],
+[20, 673.2, 587.4, 0.0],
+[21, 673.2, 496.6, 0.0],
+[22, 772.2, 496.6, 0.0],
+[23, 876.1, 496.6, 0.0],
+[24, 976.8, 496.6, 0.0],
+[25, 1079.1, 496.6, 0.0],
+[26, 1264.9, 613.5, 26.6],
+[27, 1218.0, 705.5, 26.6],
+[28, 1170.8, 798.3, 26.6],
+[29, 1124.6, 892.3, 26.6],
+[30, 1076.5, 987.0, 26.6],
+[31, 1026.0, 1097.9, 26.6],
+[32, 977.1, 1195.6, 26.6],
+[33, 944.5, 1297.0, 10.3],
+[34, 946.3, 1403.6, -8.1],
+[35, 962.5, 1516.7, -8.1],
+[36, 989.1, 1625.6, -8.1],
+[37, 1014.0, 1726.4, -23.2],
+[38, 1066.5, 1823.0, -23.2],
+[39, 1117.9, 1917.6, -23.2],
+[40, 562.3, 1281.2, -21.8],
+[41, 595.1, 1364.1, -21.8],
+[42, 682.2, 1579.3, -21.3],
+[43, 714.7, 1662.1, -21.8],
+[44, 799.6, 1858.8, -21.8],
+[45, 832.5, 1941.7, -21.8]
+].forEach(function(a){B.push({id:a[0],cx:a[1],cy:a[2],r:a[3]})});
+var logos={},logoKey="";
+var st={};B.forEach(function(b){st[b.id]="free"});
+var type=null,pick=null,done=null,zoom=1,loading=LIVE,failed=false,busy=false;
+var $=function(id){return document.getElementById(id)};
+var SHARED_IDS=[1,2,3,4,5,6,7,8,9,10,11];function isSh(id){return SHARED_IDS.indexOf(id)>-1}
+function elig(s,id){if(LIVE&&(loading||failed))return false;if(type==="solo"&&isSh(id))return false;if(type==="shared"&&!isSh(id))return false;return type==="solo"?s==="free":type==="shared"?(s==="free"||s==="half"):true}
+function label(s){return s==="free"?"available":s==="half"?"half taken":"taken"}
+var BG=[
+["#F4F2EC",""],
+["#E9E6DE","M602 2480Q660 2480 655 2473Q650 2465 650 2453Q650 2440 644 2430Q639 2421 638 2406Q637 2391 616 2399Q596 2407 573 2406Q551 2404 522 2411Q493 2417 495 2430Q497 2444 512 2440Q526 2435 533 2440Q540 2445 542 2463Q544 2480 602 2480ZM1197 2322Q1190 2315 1181 2317Q1172 2318 1165 2326Q1158 2335 1158 2343Q1158 2351 1165 2362Q1172 2373 1191 2364Q1211 2355 1208 2341Q1204 2328 1197 2322ZM425 2345Q411 2305 402 2308Q393 2312 375 2326Q358 2341 357 2349Q356 2356 367 2366Q378 2376 379 2381Q380 2386 374 2403Q368 2"+
+"421 357 2430Q346 2440 328 2449Q310 2458 309 2463Q309 2468 314 2474Q320 2480 331 2480Q342 2480 389 2445Q437 2411 438 2398Q439 2386 425 2345ZM1315 2138Q1308 2138 1299 2152Q1289 2166 1293 2185Q1297 2204 1284 2230Q1270 2256 1273 2277Q1275 2298 1282 2310Q1289 2322 1311 2314Q1333 2307 1387 2298Q1440 2290 1442 2278Q1444 2265 1439 2260Q1434 2254 1423 2251Q1412 2247 1400 2251Q1388 2256 1381 2251Q1374 2246 1374 2239Q1373 2232 1379 2223Q1386 2214 1385 2208Q1384 2201 1360 2173Q1335 2145 1328 2141Q1322 2137 "+
+"1315 2138ZM480 2128Q472 2115 465 2117Q459 2119 449 2155Q439 2191 420 2215Q401 2239 392 2242Q383 2246 361 2271Q338 2297 306 2315Q274 2333 271 2341Q269 2350 249 2359Q229 2368 213 2367Q196 2366 186 2369Q175 2373 173 2378Q172 2383 196 2383Q219 2384 247 2378Q274 2371 309 2350Q345 2328 372 2298Q399 2269 415 2268Q431 2267 441 2238Q450 2209 464 2204Q477 2198 482 2192Q487 2186 488 2164Q488 2142 480 2128ZM1240 1646Q1236 1645 1231 1651Q1226 1657 1226 1675Q1226 1693 1235 1704Q1244 1716 1248 1716Q1252 1716 1"+
+"252 1690Q1251 1663 1247 1655Q1244 1647 1240 1646ZM911 1671Q911 1678 923 1690Q936 1701 940 1702Q945 1703 966 1681Q987 1658 992 1657Q997 1657 994 1649Q992 1642 983 1646Q974 1650 953 1646Q932 1642 922 1653Q911 1665 911 1671ZM264 1613Q257 1612 254 1617Q251 1622 251 1634Q251 1647 262 1660Q274 1673 276 1685Q279 1696 266 1708Q252 1719 252 1723Q252 1726 258 1730Q264 1734 280 1734Q295 1734 309 1745Q322 1756 369 1856Q416 1957 421 1961Q426 1965 431 1964Q437 1964 440 1957Q442 1950 431 1923Q419 1896 422 1874"+
+"Q424 1853 381 1743Q338 1634 335 1634Q332 1634 339 1679Q346 1724 340 1727Q333 1729 302 1671Q271 1614 264 1613ZM1327 1610Q1327 1604 1320 1604Q1313 1604 1299 1627Q1284 1650 1285 1672Q1287 1695 1295 1705Q1304 1716 1322 1706Q1341 1696 1343 1668Q1345 1640 1336 1628Q1327 1615 1327 1610ZM1300 1535Q1299 1530 1290 1533Q1282 1536 1262 1576Q1242 1615 1242 1623Q1242 1630 1250 1626Q1257 1622 1280 1582Q1302 1541 1300 1535ZM773 1488Q751 1490 748 1497Q746 1505 794 1554Q842 1604 849 1604Q856 1604 863 1595Q870 158"+
+"6 870 1579Q870 1572 860 1557Q851 1541 857 1521Q863 1502 846 1506Q828 1511 812 1499Q795 1487 773 1488ZM1342 1443Q1336 1437 1330 1437Q1323 1437 1318 1441Q1313 1445 1312 1472Q1310 1498 1313 1501Q1315 1503 1326 1501Q1336 1498 1344 1488Q1351 1478 1350 1464Q1348 1449 1342 1443ZM1462 1400Q1459 1406 1459 1412Q1460 1419 1471 1424Q1482 1429 1492 1428Q1502 1427 1509 1419Q1516 1411 1516 1406Q1515 1401 1490 1398Q1465 1394 1462 1400ZM1065 1301Q1061 1300 1060 1317Q1059 1333 1056 1338Q1053 1343 1046 1345Q1040 1"+
+"346 1038 1365Q1036 1383 1042 1385Q1048 1388 1049 1394Q1049 1401 1042 1424Q1035 1447 1045 1525Q1056 1604 1063 1625Q1071 1647 1069 1671Q1068 1696 1072 1699Q1076 1701 1077 1711Q1079 1721 1076 1741Q1072 1761 1076 1775Q1079 1790 1077 1811Q1074 1832 1092 1864Q1110 1896 1117 1896Q1124 1896 1133 1889Q1142 1883 1149 1883Q1157 1883 1162 1887Q1167 1891 1168 1899Q1170 1907 1164 1916Q1158 1926 1160 1934Q1162 1942 1237 2019Q1312 2096 1327 2114Q1341 2133 1394 2185Q1447 2237 1452 2238Q1457 2239 1471 2228Q1485 2"+
+"216 1486 2208Q1487 2199 1456 2155Q1426 2110 1419 2105Q1412 2099 1397 2094Q1381 2089 1374 2081Q1366 2072 1365 2063Q1363 2054 1373 2038Q1383 2021 1370 2006Q1358 1990 1346 1987Q1335 1985 1327 1972Q1318 1959 1291 1943Q1264 1927 1233 1898Q1201 1869 1180 1855Q1158 1841 1155 1836Q1152 1830 1150 1807Q1148 1784 1158 1783Q1168 1782 1196 1810Q1224 1838 1268 1869Q1312 1901 1321 1903Q1330 1906 1330 1897Q1330 1888 1293 1861Q1256 1835 1225 1805Q1195 1775 1190 1768Q1186 1761 1184 1734Q1181 1708 1163 1713Q1145 1"+
+"718 1144 1749Q1143 1780 1137 1782Q1130 1784 1123 1775Q1115 1767 1115 1741Q1114 1714 1106 1673Q1097 1632 1101 1615Q1104 1597 1092 1578Q1081 1559 1078 1533Q1076 1506 1071 1492Q1066 1478 1064 1403Q1063 1328 1066 1327Q1069 1325 1069 1313Q1069 1302 1065 1301ZM1117 1298Q1110 1295 1106 1302Q1102 1308 1104 1317Q1106 1325 1114 1333Q1122 1341 1150 1358Q1178 1374 1196 1402Q1214 1429 1225 1427Q1236 1426 1240 1412Q1244 1399 1239 1390Q1234 1381 1193 1360Q1152 1338 1142 1329Q1132 1320 1128 1310Q1124 1300 1117 "+
+"1298ZM604 1168Q601 1168 586 1190Q571 1211 569 1245Q568 1279 592 1301Q615 1323 640 1335Q665 1346 678 1333Q691 1320 691 1316Q691 1312 685 1308Q678 1305 670 1294Q662 1282 662 1245Q662 1208 656 1201Q650 1195 639 1193Q627 1191 617 1180Q607 1168 604 1168ZM101 1113Q91 1115 85 1123Q79 1130 78 1143Q76 1157 88 1208Q101 1259 111 1286Q122 1313 119 1328Q116 1343 128 1365Q140 1388 140 1396Q140 1404 129 1409Q117 1414 116 1420Q116 1426 120 1429Q124 1432 136 1433Q148 1434 161 1444Q173 1454 199 1516Q224 1577 230 "+
+"1586Q236 1594 243 1596Q251 1597 253 1586Q256 1576 227 1511Q198 1447 169 1362Q140 1277 134 1251Q129 1224 127 1196Q125 1168 119 1139Q112 1110 101 1113ZM335 1063Q315 1048 311 1048Q307 1048 297 1058Q287 1069 295 1085Q304 1101 301 1107Q299 1114 293 1115Q287 1115 274 1106Q261 1097 249 1108Q238 1119 219 1125Q201 1132 188 1156Q175 1180 175 1184Q175 1188 186 1199Q196 1209 214 1220Q231 1231 232 1236Q233 1241 227 1252Q221 1264 222 1275Q223 1287 231 1297Q239 1307 251 1312Q262 1317 270 1313Q277 1310 273 1294"+
+"Q269 1279 270 1261Q271 1244 298 1219Q325 1193 323 1174Q320 1155 336 1138Q351 1122 355 1114Q358 1106 356 1092Q355 1079 335 1063ZM746 1072Q741 1040 732 1040Q723 1041 691 1076Q658 1110 665 1125Q672 1140 676 1165Q680 1190 686 1195Q691 1201 707 1205Q723 1209 725 1203Q728 1196 718 1186Q708 1175 709 1164Q710 1153 730 1129Q751 1106 746 1072ZM86 1006Q76 1005 73 1013Q69 1021 73 1047Q78 1072 82 1080Q87 1087 97 1086Q106 1084 105 1076Q104 1068 108 1058Q112 1048 104 1028Q96 1008 86 1006ZM452 942Q447 945 447 9"+
+"50Q447 955 459 966Q470 977 478 976Q487 975 500 964Q513 952 513 947Q513 942 485 940Q457 939 452 942ZM97 702Q92 696 87 697Q81 698 75 706Q69 714 68 738Q66 762 61 768Q56 774 56 781Q56 789 61 795Q66 802 67 858Q68 914 73 923Q78 932 86 930Q94 927 97 890Q101 853 97 819Q94 785 98 747Q102 708 97 702ZM79 505Q76 505 72 513Q68 521 66 539Q64 556 68 578Q71 601 90 622Q109 644 120 646Q132 648 139 642Q147 635 144 614Q142 592 145 571Q148 549 130 549Q111 548 105 541Q99 535 100 526Q101 518 95 518Q89 518 86 512Q82 50"+
+"5 79 505ZM1549 510Q1549 482 1533 504Q1516 526 1510 551Q1503 576 1506 576Q1510 576 1524 559Q1538 541 1544 540Q1549 538 1549 510ZM92 413Q82 409 77 418Q71 427 69 448Q68 469 72 478Q76 487 88 487Q101 487 100 470Q99 454 103 446Q107 439 104 428Q101 417 92 413ZM757 441Q761 417 726 409Q691 401 688 418Q685 436 680 441Q675 447 660 446Q645 444 639 449Q632 454 629 474Q625 493 615 503Q606 513 603 521Q601 530 610 544Q620 558 634 561Q647 564 659 577Q672 589 670 600Q668 610 658 616Q647 622 638 621Q629 620 622 61"+
+"5Q615 609 610 589Q604 569 592 555Q581 541 507 540Q434 540 433 545Q432 551 428 550Q424 549 422 544Q421 538 341 539Q261 540 248 543Q234 546 230 557Q226 568 231 575Q236 582 238 632Q241 681 239 695Q238 708 232 709Q226 710 227 785Q228 861 233 865Q239 868 241 889Q243 911 251 917Q259 922 331 924Q403 926 430 921Q457 916 502 918Q546 921 550 917Q554 914 573 919Q591 924 609 909Q627 894 629 889Q630 883 624 876Q617 870 614 860Q610 850 613 836Q615 822 614 790Q612 757 625 754Q637 751 654 769Q672 787 676 787Q68"+
+"1 787 686 774Q691 761 686 719Q681 676 693 652Q705 627 712 620Q719 612 747 596Q776 581 800 582Q825 582 832 569Q840 556 837 548Q833 540 826 539Q818 538 807 530Q795 523 775 494Q754 465 757 441ZM1519 402Q1510 389 1497 391Q1485 393 1483 406Q1482 419 1468 448Q1454 477 1275 799Q1097 1122 1079 1169Q1061 1216 1060 1228Q1059 1239 1071 1243Q1082 1247 1091 1238Q1101 1229 1106 1229Q1112 1229 1126 1238Q1140 1246 1151 1240Q1162 1234 1173 1210Q1185 1186 1186 1178Q1186 1170 1167 1182Q1147 1195 1137 1205Q1127 121"+
+"6 1117 1217Q1107 1218 1102 1213Q1097 1208 1101 1196Q1104 1185 1113 1176Q1122 1167 1122 1148Q1122 1130 1130 1120Q1138 1110 1176 1038Q1213 965 1226 959Q1239 954 1255 958Q1270 962 1277 971Q1284 980 1288 980Q1292 980 1330 917Q1368 853 1374 836Q1381 818 1380 812Q1379 805 1375 805Q1371 805 1336 869Q1302 932 1277 938Q1252 944 1244 941Q1236 939 1264 879Q1292 820 1311 789Q1330 757 1341 728Q1351 700 1362 695Q1373 690 1374 681Q1374 673 1389 648Q1404 624 1402 609Q1401 594 1414 582Q1427 571 1464 501Q1502 431"+
+" 1515 422Q1528 414 1519 402ZM197 296Q193 261 183 259Q173 257 168 266Q163 276 154 308Q145 340 146 351Q147 363 151 367Q155 371 167 365Q178 360 190 346Q201 332 197 296ZM645 212Q639 206 628 209Q617 211 609 225Q601 239 601 243Q601 248 612 254Q624 261 628 261Q632 261 643 245Q653 229 653 224Q652 218 645 212ZM102 206Q102 186 99 186Q96 186 94 196Q92 205 85 205Q78 205 73 211Q69 218 68 248Q68 277 73 308Q78 338 82 338Q86 338 87 328Q89 317 101 305Q112 294 116 267Q119 241 111 233Q102 226 102 206ZM653 121Q632 "+
+"122 626 127Q620 132 622 141Q624 150 636 167Q648 183 653 183Q658 183 672 155Q685 127 679 124Q673 120 653 121ZM808 78Q749 79 750 85Q751 91 759 92Q767 94 792 92Q817 89 836 92Q855 96 867 92Q879 89 879 85Q879 81 873 78Q866 76 808 78ZM93 77Q76 76 70 82Q64 89 67 105Q69 120 73 127Q76 134 89 135Q102 137 97 119Q92 101 101 94Q111 87 111 82Q111 78 93 77ZM1549 60Q1549 50 1537 50Q1525 51 1525 57Q1525 63 1512 75Q1500 87 1498 103Q1497 119 1501 123Q1505 127 1504 210Q1503 292 1514 290Q1525 287 1531 280Q1538 272 1"+
+"534 251Q1531 229 1534 204Q1536 178 1534 130Q1531 81 1540 76Q1549 71 1549 60Z"],
+["#DCD8CE","M1549 2452Q1549 2424 1487 2426Q1424 2429 1417 2435Q1409 2440 1401 2460Q1393 2480 1471 2480Q1549 2480 1549 2452ZM183 2366Q183 2363 92 2362Q0 2361 0 2372Q0 2383 73 2383Q145 2384 145 2380Q145 2376 150 2375Q155 2374 156 2380Q157 2386 163 2386Q168 2386 168 2381Q168 2376 176 2373Q183 2369 183 2366ZM372 2400Q378 2379 365 2364Q353 2350 350 2350Q346 2350 306 2388Q266 2427 225 2422Q185 2417 168 2423Q152 2429 152 2432Q152 2435 177 2458Q203 2480 261 2480Q318 2480 313 2474Q307 2468 308 2463Q309 2458 328 2449"+
+"Q346 2439 356 2430Q366 2421 372 2400ZM456 2109Q454 2100 450 2100Q447 2100 439 2114Q431 2127 431 2138Q432 2150 427 2156Q422 2162 422 2173Q421 2185 417 2190Q412 2194 413 2203Q414 2211 417 2211Q421 2211 430 2199Q439 2188 449 2152Q459 2117 456 2109ZM164 2006Q162 2011 163 2020Q163 2028 170 2032Q177 2036 195 2036Q213 2036 219 2032Q226 2028 216 2015Q206 2001 186 2001Q167 2001 164 2006ZM431 1964Q417 1965 417 2007Q417 2049 420 2053Q422 2058 431 2058Q439 2058 443 2067Q447 2077 458 2074Q469 2071 464 2035Q4"+
+"60 2000 453 1982Q446 1964 431 1964ZM1384 1905Q1335 1886 1334 1898Q1333 1911 1375 1928Q1417 1945 1454 1952Q1492 1959 1520 1958Q1549 1957 1549 1945Q1549 1934 1520 1935Q1490 1935 1461 1930Q1432 1924 1384 1905ZM1263 1676Q1254 1675 1254 1695Q1254 1716 1246 1717Q1238 1718 1238 1739Q1239 1761 1246 1762Q1252 1764 1253 1740Q1254 1716 1261 1714Q1269 1713 1275 1730Q1280 1747 1289 1755Q1297 1762 1296 1767Q1295 1772 1283 1777Q1270 1782 1270 1787Q1270 1792 1281 1798Q1292 1803 1301 1786Q1310 1769 1312 1743Q131"+
+"3 1718 1308 1718Q1304 1718 1295 1708Q1287 1698 1285 1685Q1284 1673 1278 1676Q1272 1678 1263 1676ZM1108 1611Q1104 1610 1101 1621Q1099 1632 1107 1673Q1115 1714 1115 1738Q1115 1762 1121 1771Q1127 1780 1135 1780Q1143 1779 1144 1744Q1145 1709 1138 1700Q1132 1690 1130 1666Q1129 1642 1120 1627Q1112 1612 1108 1611ZM1151 1437Q1135 1437 1129 1445Q1122 1452 1122 1470Q1122 1488 1129 1496Q1135 1503 1144 1504Q1153 1505 1167 1492Q1181 1478 1181 1464Q1180 1449 1173 1443Q1167 1437 1151 1437ZM1074 1245Q1068 1241 "+
+"1061 1244Q1054 1247 1048 1289Q1041 1332 1044 1336Q1046 1341 1051 1337Q1056 1333 1058 1317Q1059 1300 1066 1299Q1072 1297 1077 1273Q1081 1249 1074 1245ZM901 1140Q898 1140 884 1165Q871 1190 870 1202Q870 1214 884 1238Q898 1262 918 1272Q939 1282 942 1275Q945 1269 942 1247Q939 1224 945 1217Q950 1209 950 1204Q950 1198 940 1189Q929 1180 917 1160Q904 1140 901 1140ZM1466 1029Q1467 1020 1459 1018Q1450 1016 1440 1021Q1429 1026 1417 1023Q1406 1020 1402 1028Q1398 1036 1405 1049Q1412 1061 1426 1065Q1439 1069 1"+
+"452 1054Q1465 1038 1466 1029ZM994 926Q1025 889 1009 879Q993 870 983 872Q974 874 964 882Q955 889 931 885Q906 881 908 911Q911 940 903 951Q896 962 881 967Q866 972 864 976Q861 980 870 1010Q878 1040 881 1040Q884 1040 924 1001Q964 962 994 926ZM813 720Q805 716 766 755Q726 794 708 798Q690 802 683 840Q676 878 671 884Q665 889 657 885Q648 881 641 882Q634 883 633 887Q632 891 611 908Q591 926 576 921Q561 916 554 919Q546 922 502 920Q457 917 434 921Q411 924 411 927Q411 931 422 940Q434 950 439 950Q444 950 450 94"+
+"4Q457 937 482 937Q507 937 511 941Q516 945 540 943Q564 940 568 950Q573 960 567 964Q561 967 557 976Q553 985 526 994Q498 1003 493 1019Q487 1035 414 1107Q342 1180 335 1181Q328 1181 325 1190Q322 1200 299 1219Q277 1238 274 1243Q271 1249 271 1264Q271 1279 275 1294Q279 1310 271 1314Q262 1318 242 1308Q221 1297 221 1305Q221 1313 232 1342Q243 1371 273 1397Q304 1422 298 1439Q292 1455 298 1478Q304 1502 295 1512Q285 1523 286 1530Q287 1538 304 1582Q320 1627 327 1627Q333 1627 341 1639Q348 1652 353 1671Q358 1690"+
+" 392 1771Q426 1853 426 1865Q426 1878 435 1888Q444 1898 506 2051Q568 2204 579 2213Q591 2221 608 2261Q625 2302 624 2326Q622 2350 633 2357Q644 2364 644 2369Q644 2373 635 2376Q627 2379 626 2384Q625 2389 631 2389Q637 2389 639 2396Q642 2402 653 2402Q663 2401 667 2404Q670 2407 673 2426Q676 2445 684 2463Q691 2480 859 2480Q1026 2480 1054 2458Q1081 2437 1101 2437Q1122 2437 1133 2441Q1143 2445 1144 2418Q1145 2391 1157 2384Q1170 2378 1163 2364Q1157 2351 1157 2343Q1157 2335 1164 2326Q1172 2317 1182 2316Q1193"+
+" 2315 1204 2331Q1216 2348 1251 2336Q1285 2325 1286 2319Q1287 2313 1279 2299Q1270 2285 1270 2270Q1269 2256 1282 2230Q1295 2204 1291 2185Q1287 2166 1299 2151Q1312 2135 1323 2139Q1335 2143 1360 2172Q1386 2201 1387 2208Q1388 2214 1381 2223Q1374 2232 1378 2242Q1381 2251 1388 2252Q1396 2254 1410 2250Q1424 2246 1434 2254Q1444 2262 1445 2275Q1445 2287 1462 2284Q1478 2282 1478 2279Q1478 2275 1470 2265Q1462 2256 1460 2248Q1459 2241 1453 2240Q1447 2239 1328 2115Q1209 1992 1205 1994Q1201 1996 1195 1994Q1190"+
+" 1992 1192 1984Q1195 1977 1177 1959Q1160 1942 1158 1935Q1157 1927 1148 1927Q1138 1927 1129 1921Q1120 1916 1119 1907Q1117 1899 1110 1895Q1104 1891 1094 1874Q1084 1856 1078 1838Q1072 1820 1053 1814Q1033 1808 1013 1784Q993 1761 993 1754Q993 1747 983 1747Q974 1746 973 1752Q972 1759 964 1756Q955 1754 952 1746Q949 1737 955 1735Q962 1732 962 1728Q962 1724 955 1718Q949 1713 949 1709Q949 1704 942 1704Q936 1703 923 1692Q911 1681 909 1675Q908 1668 903 1667Q898 1666 878 1649Q858 1632 856 1619Q853 1607 847 1"+
+"606Q842 1605 794 1557Q746 1508 745 1502Q744 1495 732 1490Q719 1485 710 1486Q700 1487 686 1474Q672 1462 667 1450Q663 1437 669 1434Q675 1431 671 1414Q667 1398 658 1399Q648 1401 644 1392Q640 1383 612 1370Q584 1358 574 1345Q564 1332 561 1317Q558 1302 563 1294Q568 1287 568 1253Q568 1219 560 1220Q553 1221 552 1214Q551 1208 554 1204Q556 1200 564 1202Q573 1204 581 1190Q589 1176 598 1172Q607 1167 601 1158Q596 1150 596 1142Q597 1134 605 1131Q612 1129 621 1132Q630 1135 644 1128Q657 1120 658 1114Q658 1107 6"+
+"80 1084Q701 1061 701 1058Q701 1054 696 1054Q691 1053 695 1042Q698 1031 733 997Q767 964 781 965Q795 967 817 950Q838 932 828 869Q818 805 819 765Q820 724 813 720ZM1056 2117Q1056 2109 1060 2105Q1064 2100 1075 2105Q1086 2109 1097 2105Q1109 2102 1113 2107Q1117 2112 1117 2120Q1117 2128 1094 2136Q1071 2143 1063 2134Q1056 2125 1056 2117ZM1267 632Q1267 620 1249 622Q1231 624 1212 643Q1193 662 1180 659Q1167 657 1162 662Q1157 668 1157 679Q1157 690 1161 693Q1165 696 1176 696Q1188 696 1191 704Q1195 711 1212 70"+
+"5Q1229 700 1236 694Q1242 688 1255 666Q1267 644 1267 632ZM182 553Q175 549 163 553Q150 556 147 574Q144 592 145 615Q147 639 139 644Q132 650 124 650Q116 650 114 658Q112 665 101 676Q89 688 97 698Q104 708 100 747Q96 785 99 806Q102 827 100 874Q97 921 93 927Q89 934 77 929Q64 924 64 933Q63 942 54 949Q46 955 48 992Q50 1030 44 1038Q38 1046 45 1056Q51 1066 64 1070Q76 1074 72 1044Q68 1013 72 1008Q76 1003 86 1005Q96 1006 103 1025Q111 1044 116 1045Q120 1046 136 1036Q152 1026 177 1003Q201 980 215 974Q229 969 23"+
+"0 964Q231 959 248 945Q266 931 266 927Q266 924 253 917Q241 911 240 900Q239 889 236 889Q233 889 229 895Q226 901 219 898Q213 894 213 879Q213 865 199 830Q185 795 187 780Q190 764 186 758Q182 752 182 730Q182 708 186 670Q190 632 186 602Q183 573 186 564Q188 556 182 553ZM945 540Q934 531 910 534Q886 536 875 530Q865 523 858 523Q851 523 845 529Q838 535 840 545Q842 556 834 569Q827 582 825 638Q823 693 827 693Q830 693 888 634Q945 576 950 568Q955 561 955 555Q955 549 945 540ZM186 440Q183 441 183 444Q183 447 189 "+
+"447Q195 447 195 441Q195 436 199 435Q203 434 211 440Q219 446 219 450Q219 454 271 453Q323 452 358 457Q393 462 396 454Q399 446 406 446Q412 446 414 456Q416 467 429 467Q442 467 443 461Q444 455 451 455Q459 455 460 462Q460 469 478 471Q497 474 512 482Q528 490 535 484Q543 478 540 464Q538 450 544 434Q549 417 546 415Q543 412 441 408Q338 403 275 405Q211 408 200 412Q190 417 190 428Q190 439 186 440ZM989 448Q997 412 988 403Q980 393 977 393Q974 393 947 417Q921 442 909 458Q898 474 885 472Q873 470 871 458Q870 446"+
+" 849 443Q828 441 828 444Q828 447 851 469Q873 492 882 490Q891 488 902 494Q912 500 938 499Q964 498 973 491Q982 483 989 448ZM1478 341Q1468 345 1469 354Q1470 363 1477 368Q1483 373 1486 382Q1488 391 1499 389Q1510 388 1520 398Q1530 408 1530 413Q1530 419 1539 419Q1549 419 1549 403Q1549 386 1545 384Q1541 381 1545 376Q1549 371 1549 359Q1549 346 1525 345Q1500 343 1494 340Q1488 337 1478 341ZM69 294Q66 294 68 354Q69 414 76 411Q82 408 86 374Q89 340 82 339Q76 338 74 316Q73 294 69 294ZM476 125Q332 127 339 136Q"+
+"346 145 427 177Q508 208 514 208Q520 208 524 196Q528 183 538 179Q548 175 554 182Q559 188 554 206Q548 224 566 233Q584 243 591 242Q597 241 607 225Q617 210 628 207Q639 205 644 209Q650 213 653 221Q655 229 644 243Q634 256 634 260Q635 264 740 305Q845 346 861 346Q878 346 892 340Q906 333 945 294Q985 254 990 243Q995 231 994 214Q993 198 980 168Q967 139 982 137Q997 135 997 132Q997 129 842 125Q686 122 686 129Q686 135 676 158Q665 180 657 182Q648 185 635 167Q622 150 621 137Q620 124 476 125Z"],
+["#CCC8BD","M658 2406Q648 2404 647 2414Q645 2424 658 2452Q672 2480 681 2480Q690 2480 682 2463Q675 2445 672 2426Q668 2407 658 2406ZM578 2217Q568 2213 584 2266Q601 2320 606 2328Q612 2336 615 2336Q619 2336 622 2330Q625 2323 625 2312Q624 2302 606 2261Q589 2221 578 2217ZM1061 2105Q1058 2109 1058 2117Q1058 2125 1064 2133Q1071 2142 1093 2135Q1115 2128 1112 2116Q1109 2104 1097 2107Q1086 2110 1075 2106Q1064 2102 1061 2105ZM444 2083Q442 2062 429 2061Q416 2059 412 2081Q408 2102 412 2104Q417 2105 418 2114Q419 2122 408 "+
+"2124Q396 2127 393 2135Q389 2143 391 2152Q393 2162 380 2168Q368 2175 362 2184Q356 2193 331 2215Q305 2237 307 2248Q309 2259 304 2263Q300 2267 295 2268Q290 2269 282 2263Q274 2257 248 2269Q223 2280 201 2284Q180 2289 90 2289Q0 2289 0 2324Q0 2360 96 2360Q191 2361 226 2355Q261 2348 265 2342Q269 2336 268 2328Q267 2320 272 2314Q277 2308 293 2303Q309 2298 341 2269Q373 2239 384 2239Q394 2239 399 2233Q404 2228 408 2216Q412 2204 407 2199Q401 2194 400 2187Q399 2180 405 2171Q411 2162 417 2161Q422 2160 427 2155"+
+"Q431 2150 430 2138Q429 2127 437 2115Q446 2104 444 2083ZM161 1968Q153 1975 156 1988Q158 2001 182 2001Q206 2000 217 2011Q228 2021 228 2028Q228 2034 250 2034Q272 2033 276 2029Q280 2025 279 2012Q277 2000 269 1990Q261 1980 242 1980Q223 1980 207 1969Q191 1959 180 1959Q168 1960 161 1968ZM65 1676Q59 1681 60 1696Q61 1711 84 1712Q107 1713 106 1704Q106 1696 98 1686Q91 1676 81 1674Q71 1671 65 1676ZM249 1659Q239 1655 236 1660Q233 1665 238 1690Q244 1714 249 1714Q254 1714 262 1709Q271 1704 273 1695Q276 1686 26"+
+"7 1675Q259 1663 249 1659ZM1325 1559Q1318 1546 1308 1551Q1299 1556 1279 1594Q1259 1632 1254 1635Q1249 1638 1256 1657Q1264 1676 1270 1674Q1277 1671 1279 1660Q1280 1648 1294 1629Q1307 1609 1308 1596Q1308 1582 1320 1577Q1332 1572 1325 1559ZM1440 1512Q1437 1495 1422 1496Q1407 1497 1381 1546Q1355 1596 1345 1602Q1335 1609 1341 1622Q1348 1635 1350 1671Q1351 1708 1359 1708Q1366 1708 1366 1696Q1366 1685 1372 1683Q1378 1681 1379 1662Q1379 1642 1412 1586Q1444 1530 1440 1512ZM1298 1436Q1282 1437 1277 1443Q12"+
+"72 1449 1270 1473Q1267 1497 1228 1568Q1190 1640 1187 1668Q1185 1696 1188 1699Q1191 1701 1194 1736Q1196 1770 1231 1804Q1266 1838 1299 1860Q1332 1881 1382 1902Q1432 1922 1461 1928Q1490 1934 1520 1933Q1549 1932 1549 1895Q1549 1858 1534 1859Q1518 1860 1517 1866Q1516 1873 1507 1873Q1498 1873 1497 1866Q1495 1860 1459 1857Q1422 1855 1398 1848Q1374 1841 1351 1832Q1327 1822 1314 1813Q1302 1803 1292 1803Q1282 1803 1275 1798Q1269 1792 1269 1786Q1269 1780 1254 1772Q1239 1764 1238 1742Q1236 1721 1228 1709Q12"+
+"21 1696 1222 1674Q1223 1652 1228 1645Q1234 1638 1235 1629Q1236 1619 1258 1575Q1280 1531 1289 1527Q1299 1523 1303 1515Q1307 1506 1310 1471Q1313 1436 1298 1436ZM964 1379Q962 1381 964 1387Q967 1393 979 1393Q992 1393 1009 1412Q1026 1431 1031 1429Q1036 1427 1038 1414Q1040 1401 1035 1393Q1030 1386 1020 1382Q1010 1378 988 1377Q967 1376 964 1379ZM112 1359Q99 1353 97 1363Q96 1373 99 1387Q102 1401 116 1403Q129 1406 132 1398Q135 1389 130 1377Q125 1365 112 1359ZM1476 1348Q1472 1351 1467 1370Q1462 1388 1478 "+
+"1392Q1493 1396 1506 1393Q1520 1389 1516 1377Q1511 1365 1504 1356Q1497 1348 1488 1346Q1480 1345 1476 1348ZM1261 1304Q1256 1304 1257 1311Q1259 1318 1289 1321Q1318 1323 1317 1313Q1315 1304 1304 1290Q1292 1277 1289 1277Q1285 1277 1275 1290Q1266 1304 1261 1304ZM1223 1223Q1219 1226 1218 1238Q1216 1249 1221 1261Q1226 1274 1247 1266Q1269 1259 1266 1250Q1262 1241 1253 1231Q1244 1221 1236 1220Q1228 1219 1223 1223ZM197 1211Q168 1195 162 1201Q155 1208 145 1208Q135 1208 134 1211Q132 1214 138 1244Q144 1274 18"+
+"2 1382Q221 1490 240 1532Q259 1574 258 1589Q257 1604 266 1609Q276 1614 300 1662Q325 1709 332 1712Q338 1714 335 1688Q332 1662 308 1596Q284 1530 293 1516Q302 1502 296 1486Q290 1470 296 1446Q302 1422 275 1400Q248 1378 242 1369Q236 1360 225 1323Q214 1287 222 1265Q229 1242 228 1235Q226 1228 197 1211ZM27 1049Q20 1053 19 1063Q18 1072 22 1087Q26 1101 40 1098Q53 1096 69 1099Q86 1102 86 1098Q86 1094 61 1074Q36 1054 35 1049Q35 1044 27 1049ZM1068 1000Q1063 995 1055 998Q1048 1002 1040 1018Q1031 1035 1001 1055"+
+"Q970 1076 950 1100Q931 1124 918 1129Q906 1135 916 1154Q926 1173 939 1186Q952 1198 952 1204Q952 1209 946 1217Q940 1224 944 1239Q947 1254 944 1273Q940 1292 950 1312Q959 1332 974 1339Q988 1346 996 1346Q1003 1345 1006 1340Q1008 1335 1000 1317Q992 1299 992 1284Q993 1269 1017 1241Q1041 1213 1039 1162Q1036 1110 1054 1067Q1072 1023 1072 1014Q1072 1005 1068 1000ZM762 1000Q787 969 777 967Q767 965 751 984Q734 1003 717 1017Q700 1031 696 1041Q693 1051 710 1041Q726 1031 732 1031Q738 1031 762 1000ZM1370 957Q13"+
+"61 960 1360 973Q1358 985 1361 1001Q1365 1016 1378 1011Q1391 1006 1397 1007Q1402 1008 1412 1016Q1421 1025 1440 1020Q1460 1015 1458 1006Q1455 997 1449 990Q1442 983 1435 980Q1427 977 1418 978Q1409 978 1394 966Q1379 954 1370 957ZM246 1004Q241 1020 248 1022Q254 1025 257 1021Q261 1016 260 1009Q259 1002 290 975Q320 949 329 950Q338 950 355 969Q371 987 375 987Q378 987 400 969Q422 950 422 947Q422 944 417 938Q412 932 342 931Q271 929 252 944Q233 959 233 964Q233 969 242 978Q251 988 246 1004ZM58 803Q54 800 48"+
+" 801Q41 802 44 811Q46 820 44 886Q41 952 50 948Q59 944 61 939Q63 934 62 870Q61 805 58 803ZM1549 714Q1549 695 1535 691Q1521 686 1514 693Q1506 700 1502 708Q1498 716 1501 733Q1503 749 1518 742Q1533 734 1541 734Q1549 734 1549 714ZM1423 624Q1417 617 1414 617Q1411 617 1396 643Q1381 668 1381 676Q1381 685 1397 672Q1412 658 1423 660Q1434 662 1431 646Q1429 630 1423 624ZM205 564Q191 561 188 567Q185 573 188 602Q191 632 187 670Q183 708 186 735Q188 762 191 762Q195 762 198 757Q201 751 204 722Q206 693 218 692Q22"+
+"9 691 231 686Q233 680 231 634Q229 587 224 578Q219 568 205 564ZM556 410Q549 409 550 417Q551 424 545 437Q540 450 542 464Q544 478 538 484Q531 490 531 495Q531 500 541 507Q551 513 571 518Q591 523 594 513Q597 503 587 481Q578 459 576 442Q574 426 568 418Q563 411 556 410ZM1330 140Q1336 122 1206 123Q1076 124 1058 127Q1040 130 1044 139Q1048 148 1068 167Q1089 185 1096 200Q1104 216 1102 233Q1101 249 1088 269Q1076 289 1054 310Q1033 332 1027 343Q1021 355 1011 359Q1002 363 992 372Q983 381 983 387Q982 393 990 40"+
+"3Q998 412 998 420Q998 427 989 459Q980 490 964 497Q947 503 930 502Q912 502 902 496Q891 490 880 492Q870 493 865 502Q860 512 860 516Q861 521 874 528Q886 535 912 533Q939 531 947 539Q955 546 956 554Q957 561 893 628Q830 695 823 695Q817 695 814 701Q812 708 817 716Q822 724 823 783Q823 842 832 890Q840 939 848 955Q856 972 870 969Q884 967 894 959Q904 950 908 942Q911 934 911 923Q911 912 907 903Q903 894 904 887Q906 879 931 884Q955 888 964 880Q974 873 983 870Q993 868 1006 877Q1020 886 1026 887Q1033 888 1069 8"+
+"52Q1106 817 1131 809Q1157 802 1161 797Q1165 792 1165 773Q1165 754 1179 735Q1193 716 1190 707Q1188 698 1176 698Q1165 698 1160 694Q1155 690 1156 677Q1157 665 1162 660Q1167 655 1180 658Q1193 660 1214 640Q1234 620 1246 620Q1257 620 1269 613Q1280 606 1303 600Q1325 594 1345 571Q1365 548 1381 536Q1398 525 1411 507Q1424 488 1432 461Q1440 434 1442 412Q1444 389 1455 370Q1467 351 1446 341Q1426 330 1393 329Q1361 328 1356 335Q1351 342 1360 356Q1370 370 1368 384Q1366 399 1294 474Q1221 549 1187 577Q1153 604 11"+
+"38 628Q1124 652 1109 663Q1094 675 1096 691Q1099 706 1096 710Q1092 713 1084 711Q1076 710 1061 689Q1046 668 1044 626Q1043 584 1054 578Q1066 571 1084 575Q1102 579 1110 578Q1119 576 1133 568Q1147 561 1154 550Q1162 540 1159 511Q1157 482 1147 474Q1137 465 1116 460Q1096 455 1089 448Q1082 441 1083 436Q1084 431 1122 392Q1160 353 1172 353Q1185 353 1195 362Q1204 371 1213 369Q1221 366 1224 356Q1228 346 1223 337Q1218 327 1219 313Q1219 299 1211 283Q1203 267 1212 263Q1221 259 1228 265Q1236 271 1242 271Q1247 27"+
+"1 1270 254Q1294 238 1307 215Q1320 193 1322 176Q1323 158 1330 140ZM1005 720Q1015 718 1019 725Q1023 733 971 790Q919 846 909 850Q899 853 895 849Q891 845 893 838Q894 832 912 813Q931 795 938 783Q945 771 970 747Q995 723 1005 720ZM1031 497Q1038 497 1044 502Q1049 508 1049 514Q1049 520 1043 529Q1036 538 1027 541Q1018 544 1013 540Q1008 535 1008 528Q1008 521 1016 510Q1025 498 1031 497ZM0 757Q0 779 3 784Q7 789 12 789Q18 789 24 780Q30 771 45 767Q59 764 64 736Q69 708 91 685Q112 662 111 653Q109 645 86 619Q63 5"+
+"92 59 559Q56 526 59 526Q63 525 59 513Q56 502 64 499Q73 497 68 487Q63 477 65 447Q68 417 66 318Q64 219 68 214Q73 208 73 172Q73 135 67 120Q61 104 61 93Q61 82 67 77Q73 71 92 70Q112 69 119 74Q125 79 166 74Q206 69 210 74Q213 79 238 79Q262 79 264 75Q266 71 280 68Q294 66 295 58Q297 50 304 48Q312 46 311 54Q310 63 320 71Q330 79 357 79Q384 79 390 74Q396 69 437 71Q478 73 480 77Q482 81 490 81Q498 81 499 77Q500 73 533 71Q566 69 568 60Q571 51 576 50Q581 48 586 50Q591 51 594 65Q597 79 632 81Q667 82 671 77Q675 7"+
+"1 686 71Q696 71 705 76Q713 81 731 76Q749 71 819 72Q889 73 893 59Q896 45 899 41Q903 38 922 40Q942 43 942 48Q942 53 946 55Q950 58 950 68Q949 79 959 79Q970 79 967 74Q964 69 964 59Q964 48 976 45Q988 43 996 57Q1003 71 1028 73Q1053 74 1053 78Q1053 82 1088 82Q1124 81 1127 77Q1130 73 1145 73Q1160 73 1163 78Q1167 82 1174 83Q1181 84 1189 74Q1196 64 1197 55Q1198 46 1203 41Q1208 36 1231 38Q1254 40 1251 50Q1247 61 1251 72Q1254 82 1266 81Q1277 79 1273 74Q1269 69 1270 59Q1270 48 1279 48Q1287 48 1290 51Q1294 54"+
+" 1295 68Q1297 82 1316 82Q1335 81 1339 76Q1343 71 1365 70Q1386 69 1389 75Q1393 81 1423 78Q1454 76 1477 78Q1500 81 1506 75Q1511 69 1513 59Q1515 48 1532 47Q1549 46 1549 26Q1549 5 1544 2Q1538 0 1531 3Q1525 7 1516 7Q1506 7 1506 3Q1505 0 1400 0Q1295 0 1294 8Q1292 16 1282 18Q1272 20 1257 10Q1242 0 1198 0Q1153 0 1153 2Q1152 5 1128 5Q1104 5 1103 2Q1102 0 1053 0Q1003 0 1002 2Q1002 5 991 5Q980 5 979 2Q978 0 939 0Q899 0 898 2Q898 5 822 2Q746 0 745 2Q744 5 736 5Q728 5 724 2Q719 0 708 7Q696 13 689 13Q681 13 6"+
+"72 7Q663 0 627 0Q591 0 590 2Q589 5 569 5Q549 5 540 8Q531 12 517 6Q503 0 495 2Q487 5 478 2Q470 0 277 0Q84 0 68 16Q53 33 48 33Q43 33 42 77Q41 120 35 126Q30 132 21 132Q12 132 12 148Q13 163 10 168Q7 173 7 179Q8 185 16 185Q25 185 36 196Q48 208 44 243Q40 279 40 344Q40 409 35 416Q30 422 24 422Q18 422 18 428Q18 434 13 439Q8 444 10 455Q12 467 26 473Q41 478 45 488Q48 497 45 502Q41 508 44 531Q46 554 41 651Q36 747 31 748Q26 749 25 744Q23 739 12 737Q0 734 0 757Z"],
+["#B7B3A9","M84 2435Q78 2439 78 2444Q78 2449 92 2464Q106 2480 153 2480Q201 2480 177 2458Q153 2437 122 2435Q91 2432 84 2435ZM1549 2353Q1549 2284 1530 2286Q1511 2289 1488 2286Q1465 2284 1417 2295Q1370 2307 1351 2308Q1333 2308 1271 2332Q1209 2356 1188 2370Q1167 2384 1166 2417Q1165 2450 1162 2454Q1158 2457 1153 2457Q1148 2457 1135 2448Q1122 2439 1101 2439Q1081 2439 1054 2459Q1028 2480 1209 2480Q1391 2480 1399 2460Q1407 2440 1416 2434Q1424 2427 1487 2425Q1549 2422 1549 2353ZM464 2341Q439 2269 432 2270Q426 2272 4"+
+"19 2285Q412 2298 427 2342Q441 2386 440 2398Q439 2411 391 2445Q343 2480 424 2480Q505 2480 497 2447Q490 2414 464 2341ZM378 2250Q380 2242 375 2242Q371 2242 351 2260Q330 2277 319 2290Q309 2303 293 2307Q277 2310 273 2318Q269 2326 275 2329Q280 2331 295 2318Q310 2305 324 2300Q338 2295 357 2276Q376 2257 378 2250ZM1389 1996Q1361 1990 1361 1994Q1361 1998 1455 2091Q1549 2183 1549 2114Q1549 2046 1538 2049Q1526 2053 1516 2041Q1505 2030 1482 2028Q1459 2026 1438 2015Q1417 2003 1389 1996ZM350 964Q335 950 324 95"+
+"2Q314 954 287 978Q261 1002 262 1009Q262 1016 258 1021Q254 1026 247 1023Q239 1020 244 1004Q249 988 243 981Q236 974 228 973Q219 972 164 1016Q109 1061 107 1068Q106 1076 117 1134Q129 1191 134 1199Q140 1206 146 1207Q152 1208 159 1201Q167 1195 184 1162Q201 1130 222 1122Q243 1114 304 1054Q365 995 365 986Q365 977 350 964ZM1018 726Q1015 719 1005 722Q995 724 971 747Q947 771 940 783Q932 795 914 813Q896 832 894 838Q893 845 896 848Q899 851 909 848Q919 845 970 789Q1021 733 1018 726ZM215 693Q210 691 206 721Q20"+
+"3 751 195 764Q186 777 186 786Q186 795 194 809Q201 823 205 842Q210 860 216 862Q223 865 225 839Q228 813 224 754Q221 695 215 693ZM106 449Q101 454 101 496Q102 538 106 542Q111 546 143 547Q175 548 193 556Q211 564 218 563Q224 563 229 554Q234 544 248 541Q261 538 341 537Q421 536 490 540Q559 543 573 539Q586 535 583 529Q581 523 559 516Q538 508 525 495Q512 482 501 478Q490 474 445 471Q399 469 361 461Q323 454 271 455Q218 455 211 452Q205 449 184 450Q163 452 137 448Q111 444 106 449ZM1478 373Q1472 365 1468 365Q1"+
+"464 365 1456 372Q1449 380 1439 431Q1429 482 1414 503Q1399 525 1382 537Q1365 549 1345 573Q1325 596 1299 605Q1272 614 1270 629Q1269 644 1256 666Q1244 688 1220 702Q1196 716 1181 735Q1167 754 1166 775Q1165 795 1159 800Q1153 805 1132 810Q1110 815 1096 827Q1082 838 910 1015Q738 1191 722 1221Q706 1251 709 1283Q711 1315 723 1340Q734 1365 806 1440Q878 1515 906 1536Q934 1558 945 1580Q955 1602 972 1618Q988 1634 1005 1662Q1021 1691 1030 1698Q1038 1704 1047 1704Q1056 1704 1060 1700Q1064 1696 1067 1671Q1069 1"+
+"647 1057 1597Q1044 1548 1040 1498Q1035 1449 1015 1424Q995 1399 981 1397Q967 1394 963 1390Q959 1386 960 1372Q962 1358 957 1335Q952 1312 939 1294Q926 1277 915 1273Q904 1269 895 1260Q886 1251 877 1233Q868 1214 868 1204Q868 1195 877 1173Q886 1152 893 1144Q899 1137 915 1129Q931 1122 950 1098Q970 1074 1001 1054Q1031 1033 1042 1014Q1053 995 1058 994Q1063 993 1068 997Q1072 1002 1073 1012Q1074 1023 1056 1067Q1038 1110 1040 1162Q1043 1213 1018 1243Q993 1274 993 1286Q993 1299 1002 1312Q1010 1325 1006 1342Q"+
+"1002 1360 1011 1371Q1020 1383 1026 1382Q1033 1381 1037 1341Q1041 1300 1050 1258Q1059 1216 1076 1172Q1092 1129 1283 781Q1473 434 1478 420Q1483 406 1483 394Q1483 381 1478 373ZM106 136Q101 142 102 184Q104 226 110 233Q116 239 455 332Q795 424 813 431Q830 439 847 441Q865 442 872 447Q879 452 885 462Q891 472 894 472Q898 472 908 457Q919 442 997 365Q1074 289 1088 264Q1102 239 1102 228Q1102 216 1096 202Q1089 188 1061 163Q1033 139 1019 134Q1005 130 998 135Q992 140 981 140Q970 140 983 172Q997 205 997 218Q997"+
+" 231 992 243Q987 254 946 295Q906 335 892 342Q878 348 861 348Q845 348 774 322Q703 295 607 252Q512 210 489 204Q467 198 436 182Q406 167 356 148Q307 130 295 130Q284 130 271 141Q257 152 250 152Q243 152 228 141Q213 130 168 129Q124 127 117 129Q111 130 106 136ZM1501 124Q1498 120 1478 121Q1457 122 1446 141Q1436 160 1431 160Q1427 160 1422 150Q1417 140 1410 134Q1402 129 1373 131Q1343 134 1334 146Q1325 158 1323 176Q1322 193 1308 215Q1295 238 1270 256Q1244 274 1234 285Q1224 297 1222 312Q1219 327 1224 342Q122"+
+"9 356 1226 361Q1223 366 1214 370Q1204 373 1195 364Q1185 355 1172 355Q1160 355 1124 390Q1089 426 1087 433Q1084 441 1090 447Q1096 454 1116 459Q1137 464 1148 473Q1158 482 1161 511Q1163 540 1155 551Q1147 563 1133 570Q1119 578 1110 579Q1102 581 1084 577Q1066 573 1055 578Q1044 584 1045 624Q1046 663 1053 673Q1059 683 1065 684Q1071 685 1092 672Q1114 660 1133 632Q1152 604 1186 576Q1221 548 1293 474Q1365 399 1367 389Q1370 378 1360 360Q1350 342 1352 336Q1355 330 1390 329Q1426 328 1445 336Q1465 343 1479 331"+
+"Q1493 318 1497 310Q1502 302 1502 214Q1503 127 1501 124Z"]
+];
+var BGSVG=BG.map(function(l){return l[1]?'<path d="'+l[1]+'" fill="'+l[0]+'"/>':''}).join("");
+function lg(u,x,y,w,h){return '<image href="'+u+'" xlink:href="'+u+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/>'}
+function svgMap(){
+ var o='<svg id="map" viewBox="0 0 1551 2482" role="img" aria-label="Floor plan with booths 1 to 45" style="width:'+zoom*100+'%">';
+ o+='<rect width="1551" height="2482" fill="#F4F2EC"/>'+BGSVG;
+ B.forEach(function(b){
+  var s=st[b.id],on=elig(s,b.id),isP=pick===b.id,g='#7CC49A',x='';
+  var lines='<path d="M-30-30L30 30M30-30L-30 30" stroke="#E8E5DF" stroke-width="5" stroke-linecap="round" opacity=".85"/>';
+  var half='<path d="M-32-30L-8 30M-8-30L-32 30" stroke="#E8E5DF" stroke-width="5" stroke-linecap="round" opacity=".85"/>';
+  o+='<g class="bt'+(on?'':' off')+'" data-id="'+b.id+'" role="button" tabindex="0" aria-disabled="'+(!on)+'" aria-label="Booth '+b.id+', '+label(s)+(isP?', your pick':'')+'" transform="translate('+b.cx.toFixed(1)+','+b.cy+')" opacity="'+(on?1:.35)+'">';
+  o+='<g transform="rotate('+b.r+')"><rect x="-40" y="-40" width="80" height="80" rx="6" fill="'+g+'" stroke="'+(isP?'#F6533A':'#172D3B')+'" stroke-width="'+(isP?8:3)+'"/>';
+  var L=logos[b.id]||[],hasL=(s==="full"||s==="half")&&L.length>0;
+  if(s==="full"&&!hasL)o+='<rect x="-40" y="-40" width="80" height="80" rx="6" fill="#707876" stroke="#172D3B" stroke-width="3"/>'+lines;
+  if(s==="full"&&hasL){o+='<rect x="-40" y="-40" width="80" height="80" rx="6" fill="#FBFAF7" stroke="#172D3B" stroke-width="3"/>';
+   if(L.length>1){o+=lg(L[0],-37,-16,35,52)+lg(L[1],2,-16,35,52)+'<path d="M0-16V36" stroke="#172D3B" stroke-opacity=".25" stroke-width="2"/>'}else o+=lg(L[0],-34,-16,68,52)}
+  if(s==="half"&&!hasL)o+='<path d="M-34-40H0V40H-34A6 6 0 0 1-40 34V-34A6 6 0 0 1-34-40Z" fill="#707876"/>'+half;
+  if(s==="half"&&hasL)o+='<path d="M-34-40H0V40H-34A6 6 0 0 1-40 34V-34A6 6 0 0 1-34-40Z" fill="#FBFAF7"/>'+lg(L[0],-37,-16,35,52);
+  o+='</g>';
+  if(hasL)o+='<rect x="-40" y="-40" width="34" height="21" rx="5" fill="#172D3B"/><text x="-23" y="-24.5" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#E8E5DF">'+b.id+'</text></g>';
+  else o+='<text y="11" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="32" fill="'+(s==="full"?'#E8E5DF':'#172D3B')+'" stroke="'+(s==="full"?'#707876':'none')+'" stroke-width="0">'+b.id+'</text></g>';
+ });
+ return o+'</svg>';
+}
+function counts(){
+ if(LIVE&&loading){$("counts").textContent="Loading live availability…";return}
+ var f=0,h=0,sf=0;B.forEach(function(b){var v=st[b.id];if(isSh(b.id)){if(v==="free")sf++;else if(v==="half")h++}else if(v==="free")f++});
+ $("counts").textContent="Solo: "+f+" booths available · Shared: "+(sf*2+h)+" spots available"}
+function hint(t,w){var e=$("hint");e.textContent=t;e.className=w?"warn":""}
+function idle(){hint(type==="solo"?"Solo booths are open. Shared booths are dimmed.":type==="shared"?"Shared booths are open. Solo booths are dimmed.":"Choose a booth type first.")}
+function call(params){
+ var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(params[k])}).join("&");
+ return Promise.resolve().then(function(){return fetch(API+"?"+q+"&t="+Date.now(),{redirect:"follow"})}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
+function prepLogo(file){return new Promise(function(res,rej){
+ if(!file||!/^image\//.test(file.type)){rej("type");return}
+ var fr=new FileReader();fr.onerror=function(){rej("read")};
+ fr.onload=function(){var im=new Image();im.onerror=function(){rej("decode")};
+  im.onload=function(){
+   if(!im.width||!im.height){rej("decode");return}
+   var out=null,sizes=[160,128,96,72],i,sc,w,h,c,x,u;
+   for(i=0;i<sizes.length&&!out;i++){
+    sc=Math.min(1,sizes[i]/Math.max(im.width,im.height));w=Math.max(1,Math.round(im.width*sc));h=Math.max(1,Math.round(im.height*sc));
+    c=document.createElement("canvas");c.width=w;c.height=h;x=c.getContext("2d");x.drawImage(im,0,0,w,h);
+    u=c.toDataURL("image/png");
+    if(u.length>38000){x.globalCompositeOperation="destination-over";x.fillStyle="#fff";x.fillRect(0,0,w,h);u=c.toDataURL("image/jpeg",.85)}
+    if(u.length<=38000)out=u}
+   out?res(out):rej("big")};
+  im.src=fr.result};
+ fr.readAsDataURL(file)})}
+function upload(bid,logo){return Promise.resolve().then(function(){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"logo",id:bid,logo:logo}),redirect:"follow"})}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(r){if(!r||!r.ok)throw new Error("bad")})}
+function needLogos(){var n=false;B.forEach(function(b){var v=st[b.id];if(v==="free")return;var want=(v==="full"&&isSh(b.id))?2:1;if((logos[b.id]||[]).length<want)n=true});return n}
+function loadLogos(){return call({action:"logos"}).then(function(r){if(r&&r.ok&&r.logos){logos=r.logos;renderMap()}}).catch(function(){})}
+function load(){
+ if(!LIVE)return Promise.resolve();
+ return call({action:"status"}).then(function(r){
+  if(!r||!r.ok||!r.booths)throw new Error("bad");
+  B.forEach(function(b){var v=r.booths[b.id];st[b.id]=(v==="full"||v==="half")?v:"free"});
+  loading=false;failed=false;
+  if(pick&&!elig(st[pick],pick)){pick=null;hint("That booth was just taken. Please choose another.",1);renderAll()}
+  else{if(!pick&&!done)idle();renderMap()}
+  if(needLogos())loadLogos()
+ }).catch(function(){loading=false;failed=true;pick=null;hint("Couldn’t load live availability. Tap Refresh to try again.",1);renderAll()})}
+function panel(){
+ var p=$("panel");
+ if(done){
+  p.innerHTML='<div class="panel"><div class="lab" style="color:var(--coral)">'+(LIVE?"Request received":"Almost done")+'</div><h2 style="margin-top:8px">'+(LIVE?"Booth "+done.id+" is reserved for you.":"One last step: send it on WhatsApp.")+'</h2><p class="sub">'+(LIVE?"Our team will contact you on WhatsApp to confirm. You can also message us now.":"Demo mode: nothing was saved. Send the details on WhatsApp to book.")+'</p><p class="sub" id="lnote"></p><pre id="msg"></pre><div class="row"><a class="btn" id="wa" href="'+WA+'" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="btn ghost" id="copy">Copy details</button><button class="btn ghost" id="again">Book another booth</button></div><p class="err" id="cmsg" role="status"></p></div>';
+  $("msg").textContent=done.msg;$("lnote").textContent=done.note||"";
+  $("copy").onclick=function(){copyText(done.msg)};
+  $("again").onclick=function(){pick=null;done=null;renderAll();idle();load()};
+  return}
+ if(pick){
+  var price=PRICE[type].toLocaleString("en-US");
+  p.innerHTML='<div class="panel"><div class="lab">Step 3 · Your details</div><h2 style="margin:8px 0 6px">Booth '+pick+'</h2><p class="sum">'+(type==="solo"?"SOLO BOOTH":"SHARED BOOTH")+' · '+price+' EGP · BOTH DAYS</p><div class="fields"><label>Brand name<input id="f-b" autocomplete="organization"></label><label>WhatsApp number<input id="f-p" type="tel" inputmode="tel" autocomplete="tel"></label><label>What do you sell?<input id="f-c"></label><label>Brand logo<input id="f-l" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="hintl">PNG or JPG. It will appear on your booth on the map.</span></label></div><p class="err" id="err" role="alert"></p><div class="row"><button class="btn" id="go">Submit</button><button class="btn ghost" id="chg">Choose another booth</button></div></div>';
+  $("chg").onclick=function(){pick=null;renderAll();idle()};
+  $("go").onclick=submit;
+  return}
+ p.innerHTML=""}
+function submit(){
+ if(busy)return;
+ var b=$("f-b").value.trim(),ph=$("f-p").value.trim(),c=$("f-c").value.trim(),e=$("err"),fi=$("f-l"),file=fi&&fi.files&&fi.files[0];
+ if(!b||ph.replace(/\D/g,"").length<8||!c){e.textContent="Please fill in your brand name, a valid number, and what you sell.";return}
+ if(!file){e.textContent="Please add your brand logo (PNG or JPG).";return}
+ var id=pick,prev=st[id];
+ var msg="Hi, I’d like to reserve a booth at Waddyy-Halftime.\nBooth: "+id+"\nType: "+(type==="solo"?"Solo":"Shared")+" ("+PRICE[type].toLocaleString("en-US")+" EGP)\nBrand: "+b+"\nPhone: "+ph+"\nCategory: "+c;
+ function ok(s,note){st[id]=s;done={id:id,msg:msg,note:note||""};busy=false;renderAll();var pe=$("panel");if(pe.scrollIntoView)pe.scrollIntoView({behavior:"smooth",block:"start"})}
+ busy=true;$("go").textContent="Preparing logo…";e.textContent="";
+ prepLogo(file).then(function(logo){
+  if(!LIVE){logos[id]=(logos[id]||[]).concat([logo]);ok((type==="solo"||prev==="half")?"full":"half","Demo mode: your logo is only shown on this screen.");return}
+  $("go").textContent="Sending…";
+  return call({action:"book",booth:id,type:type,brand:b,phone:ph,category:c}).then(function(r){
+   if(r&&r.ok){
+    var s2=r.status==="full"?"full":"half";
+    upload(r.bid,logo).then(function(){logos[id]=(logos[id]||[]).concat([logo]);ok(s2,"Your logo will appear on your booth on the map.")}).catch(function(){ok(s2,"We reserved your booth, but your logo did not upload. Please send your logo to our team on WhatsApp.")});
+    return}
+   busy=false;
+   if(r&&r.reason==="taken"){pick=null;load().then(function(){hint("Sorry, booth "+id+" was just taken. Please choose another.",1)});renderAll();return}
+   $("go").textContent="Submit";e.textContent=(r&&r.reason==="type")?"This booth is not available for the booth type you chose. Please pick another booth.":(r&&r.reason==="invalid")?"Please check your details and try again.":"Something went wrong. Please try again."
+  })
+ }).catch(function(why){
+  busy=false;$("go").textContent="Submit";
+  e.textContent=(why==="big")?"That logo is too detailed. Please use a simpler PNG or JPG.":(why==="type"||why==="read"||why==="decode")?"We couldn’t read that image. Please use a PNG or JPG.":"We couldn’t confirm your request. Please check with our team on WhatsApp before trying again."})}
+function copyText(t){
+ var m=$("cmsg");
+ function ok(){m.style.color="var(--ink)";m.textContent="Copied. Paste it in WhatsApp."}
+ function fail(){m.style.color="var(--coral)";m.textContent="Could not copy. Select the text above and copy it by hand."}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail);return}}catch(e){}
+ try{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand("copy");document.body.removeChild(a);r?ok():fail()}catch(e){fail()}}
+function renderMap(){var m=$("mapwrap"),l=m.scrollLeft,tp=m.scrollTop;m.innerHTML=svgMap();m.scrollLeft=l;m.scrollTop=tp;counts()}
+function renderAll(){renderMap();panel()}
+function choose(id){
+ if(done||busy)return;
+ if(LIVE&&loading){hint("Loading availability, one moment.",1);return}
+ if(LIVE&&failed){hint("Couldn’t load availability. Tap Refresh.",1);return}
+ if(!type){hint("Choose Solo or Shared first.",1);return}
+ if(!elig(st[id],id)){hint(st[id]==="full"?"Booth "+id+" is taken.":(type==="solo"?"Booth "+id+" is a shared booth. Choose a Shared booth type to book it.":"Booth "+id+" is a solo booth. Choose a Solo booth type to book it."),1);return}
+ pick=id;hint("Booth "+id+" selected. Fill in your details below.");renderAll();
+ setTimeout(function(){var p=$("panel");if(p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"nearest"})},50)}
+function setType(t){if(done||busy)return;type=t;pick=null;
+ $("t-solo").setAttribute("aria-pressed",t==="solo");$("t-shared").setAttribute("aria-pressed",t==="shared");
+ idle();renderAll()}
+$("t-solo").onclick=function(){setType("solo")};$("t-shared").onclick=function(){setType("shared")};
+$("mapwrap").addEventListener("click",function(e){var g=e.target.closest("[data-id]");if(g)choose(+g.dataset.id)});
+$("mapwrap").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest("[data-id]");if(g){e.preventDefault();choose(+g.dataset.id)}}});
+function setZoom(z){zoom=Math.max(1,Math.min(4,z));var m=document.getElementById("map");if(m)m.style.width=zoom*100+"%"}
+$("zin").onclick=function(){setZoom(zoom+.5)};$("zout").onclick=function(){setZoom(zoom-.5)};$("zfit").onclick=function(){setZoom(1)};
+$("rf").style.display=LIVE?"":"none";$("demo").style.display=LIVE?"none":"";
+$("rf").onclick=function(){if(busy)return;loading=true;failed=false;hint("Refreshing…");renderMap();load()};
+if(window.innerWidth<720)zoom=2.5;
+renderAll();
+if(LIVE){hint("Loading live availability…");load();
+ var auto=function(){if(!document.hidden&&!pick&&!done&&!busy)load()};
+ document.addEventListener("visibilitychange",auto);setInterval(auto,30000)}else idle();
+})();
+</script>
+<script>
+(function(){
+ var root=document.getElementById("hw");if(!root)return;
+ var STEPS=[
+  ["اختار نوع الخيمة: \u2068Solo\u2069 أو \u2068Shared\u2069","Choose Solo or Shared"],
+  ["دوس على خيمة خضرا من الخريطة","Tap a green booth on the map"],
+  ["اكتب بياناتك وارفع لوجو البراند","Add your details and brand logo"],
+  ["دوس \u2068Submit\u2069 وخيمتك تتقفل بلوجوك","Press Submit and your booth closes with your logo"],
+  ["فريقنا هيتواصل معاك على واتساب للتأكيد","Our team confirms with you on WhatsApp"]];
+ var T=3800,cur=0,timer=null,tos=[],playing=false;
+ var sc=[].slice.call(root.querySelectorAll(".hw-sc")),cu=document.getElementById("hw-cur"),dots=document.getElementById("hw-dots"),pp=document.getElementById("hw-pp"),openB=document.getElementById("hw-open");
+ var $q=function(q){return root.querySelector(q)};
+ STEPS.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Step "+(i+1));b.onclick=function(){go(i,true)};dots.appendChild(b)});
+ function at(ms,f){tos.push(setTimeout(f,ms))}
+ function clr(){tos.forEach(clearTimeout);tos=[]}
+ function mv(x,y){cu.style.left=x+"%";cu.style.top=y+"%"}
+ function reset(){["mc","bar","upl","sbtn","bth","bub","tick"].forEach(function(c){[].forEach.call(root.querySelectorAll("."+c),function(e){e.classList.remove("sel","fill","done","press","taken","show")})});$q(".tgt").classList.remove("sel")}
+ function go(i,manual){
+  clr();cur=i;reset();cu.style.opacity="1";
+  sc.forEach(function(s,k){s.classList.toggle("on",k===i)});
+  [].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===i)});
+  document.getElementById("hw-ar").textContent=STEPS[i][0];document.getElementById("hw-en").textContent=STEPS[i][1];
+  if(i===0){mv(75,88);at(300,function(){mv(28,55)});at(1400,function(){$q(".c1").classList.add("sel")})}
+  if(i===1){mv(30,70);at(300,function(){mv(54,66)});at(1500,function(){$q(".tgt").classList.add("sel")})}
+  if(i===2){mv(70,60);at(300,function(){mv(50,20)});at(700,function(){$q(".b1").classList.add("fill")});at(1100,function(){mv(50,37);$q(".b2").classList.add("fill")});at(1500,function(){mv(50,54);$q(".b3").classList.add("fill")});at(2000,function(){mv(22,80)});at(2700,function(){$q(".upl").classList.add("done")})}
+  if(i===3){mv(70,80);at(300,function(){mv(38,58)});at(1200,function(){$q(".sbtn").classList.add("press")});at(1450,function(){$q(".sbtn").classList.remove("press");$q(".bth").classList.add("taken")})}
+  if(i===4){cu.style.opacity="0";at(300,function(){$q(".bub").classList.add("show")});at(1300,function(){$q(".tick").classList.add("show")})}
+  if(manual&&playing){clearInterval(timer);timer=setInterval(next,T)}
+ }
+ function next(){go((cur+1)%STEPS.length)}
+ function play(){playing=true;pp.textContent="Pause";clearInterval(timer);timer=setInterval(next,T)}
+ function pause(){playing=false;pp.textContent="Play";clearInterval(timer)}
+ function open(){root.classList.add("open");openB.setAttribute("aria-expanded","true");go(0);play()}
+ function close(){root.classList.remove("open");openB.setAttribute("aria-expanded","false");pause();clr()}
+ openB.onclick=open;document.getElementById("hw-close").onclick=close;
+ pp.onclick=function(){playing?pause():play()};
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("open"))close()});
+})();
+</script>
+</body>
+</html>
